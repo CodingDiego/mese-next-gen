@@ -1,0 +1,8 @@
+import { handler, allowMethods, requireAdmin, routeParam, ok } from '../../../../src/serverless/http';
+import { getMeseReport } from '../../../../src/serverless/services';
+
+export default handler(async (req, res) => {
+  allowMethods(req, ['GET']);
+  requireAdmin(req);
+  ok(res, { report: await getMeseReport(routeParam(req, 'game')) });
+});

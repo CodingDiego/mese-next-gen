@@ -1,0 +1,41 @@
+{
+  "name": "mese-next-gen",
+  "version": "1.0.0",
+  "description": "MESE-Next and MESE-Realtime - modern TypeScript rewrite",
+  "private": true,
+  "type": "module",
+  "workspaces": ["client"],
+  "scripts": {
+    "dev": "vercel dev",
+    "dev:client": "bun run --cwd client dev",
+    "dev:vercel": "vercel dev",
+    "build": "bun run typecheck && bun run --cwd client build",
+    "typecheck": "tsc -p tsconfig.json && bun run --cwd client typecheck",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.101.0",
+    "@vercel/node": "^5.8.17",
+    "cookie": "^1.1.1",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.45.2",
+    "drizzle-zod": "^0.8.3",
+    "pg": "^8.21.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/cookie": "^1.0.0",
+    "@types/node": "^25.5.2",
+    "@types/pg": "^8.20.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vercel/config": "^0.5.2",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
